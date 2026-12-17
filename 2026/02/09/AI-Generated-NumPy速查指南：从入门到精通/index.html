@@ -18,11 +18,11 @@
 <meta property="og:description" content="NumPy速查指南：从入门到精通摘要NumPy（Numerical Python）是Python科学计算生态系统的基石，提供了高性能的多维数组对象和丰富的数学函数库。本文作为一份全面的NumPy速查指南，系统性地介绍了NumPy的核心概念、常用操作和高级特性，每个部分都包含详细的说明、使用场景分析和实用注意事项。无论是数据科学、机器学习还是科学计算领域的研究人员和工程师，本文都能为您提供快速参考和">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-02-09T08:12:33.000Z">
-<meta property="article:modified_time" content="2026-02-09T08:12:33.312Z">
+<meta property="article:modified_time" content="2026-12-17T16:15:14.693Z">
 <meta property="article:author" content="Kylin">
 <meta property="article:tag" content="Python">
-<meta property="article:tag" content="AI Generated">
 <meta property="article:tag" content="NumPy">
+<meta property="article:tag" content="AI Generated">
 <meta name="twitter:card" content="summary">
   
   
@@ -267,7 +267,7 @@
 <p><strong>注意事项</strong>:</p>
 <ul>
 <li>始终使用<code>import numpy as np</code>约定，保证代码一致性</li>
-<li>Numpy操作通常返回新数组，而非原地修改（除非特殊说明）<!---more--->
+<li>Numpy操作通常返回新数组，而非原地修改（除非特殊说明）<span id="more"></span>
 <h2 id="2-数组创建"><a href="#2-数组创建" class="headerlink" title="2. 数组创建"></a>2. 数组创建</h2><strong>简要说明</strong>：NumPy提供了多种创建数组的方法，从简单的列表转换到复杂的特殊矩阵生成。<br><strong>性能考量</strong>：</li>
 <li>使用NumPy内置函数（如<code>np.zeros()</code>、<code>np.ones()</code>）比从Python列表转换更快</li>
 <li>对于大型数组，使用<code>np.empty()</code>可以避免初始化开销，但要小心未初始化的值</li>
@@ -585,6 +585,7 @@
 <li>CuPy：GPU加速的NumPy替代品</li>
 </ul>
 <h3 id="14-4-速查卡片"><a href="#14-4-速查卡片" class="headerlink" title="14.4 速查卡片"></a>14.4 速查卡片</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 附录：快速参考卡片</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># ============ 创建数组 ============</span></span><br><span class="line">np.array([<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>])           <span class="comment"># 从列表</span></span><br><span class="line">np.zeros((<span class="number">3</span>,<span class="number">4</span>))             <span class="comment"># 全零数组</span></span><br><span class="line">np.ones((<span class="number">2</span>,<span class="number">3</span>))              <span class="comment"># 全一数组</span></span><br><span class="line">np.empty((<span class="number">2</span>,<span class="number">2</span>))             <span class="comment"># 空数组（未初始化）</span></span><br><span class="line">np.arange(<span class="number">0</span>,<span class="number">10</span>,<span class="number">2</span>)           <span class="comment"># 等差数列</span></span><br><span class="line">np.linspace(<span class="number">0</span>,<span class="number">1</span>,<span class="number">5</span>)          <span class="comment"># 等间隔数列</span></span><br><span class="line">np.random.rand(<span class="number">3</span>,<span class="number">3</span>)         <span class="comment"># [0,1)均匀分布</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============ 数组属性 ============</span></span><br><span class="line">arr.shape                   <span class="comment"># 数组形状</span></span><br><span class="line">arr.ndim                    <span class="comment"># 数组维度</span></span><br><span class="line">arr.dtype                   <span class="comment"># 数据类型</span></span><br><span class="line">arr.size                    <span class="comment"># 元素总数</span></span><br><span class="line">arr.nbytes                  <span class="comment"># 内存占用量</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============ 索引切片 ============</span></span><br><span class="line">arr[<span class="number">0</span>]                      <span class="comment"># 第一个元素</span></span><br><span class="line">arr[-<span class="number">1</span>]                     <span class="comment"># 最后一个元素</span></span><br><span class="line">arr[<span class="number">1</span>:<span class="number">4</span>]                    <span class="comment"># 切片</span></span><br><span class="line">arr[arr &gt; <span class="number">5</span>]                <span class="comment"># 布尔索引</span></span><br><span class="line">arr[[<span class="number">0</span>,<span class="number">2</span>,<span class="number">4</span>]]                <span class="comment"># 花式索引</span></span><br><span class="line">arr[:, <span class="number">1</span>]                   <span class="comment"># 第二列</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============ 数组操作 ============</span></span><br><span class="line">arr.reshape(<span class="number">3</span>,<span class="number">4</span>)            <span class="comment"># 改变形状</span></span><br><span class="line">arr.T                       <span class="comment"># 转置</span></span><br><span class="line">np.concatenate([a,b])       <span class="comment"># 连接数组</span></span><br><span class="line">np.split(arr, <span class="number">3</span>)            <span class="comment"># 分割数组</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============ 数学运算 ============</span></span><br><span class="line">np.add(x, y)                <span class="comment"># 加法</span></span><br><span class="line">np.multiply(x, y)           <span class="comment"># 乘法</span></span><br><span class="line">np.dot(A, B)                <span class="comment"># 矩阵乘法</span></span><br><span class="line">np.<span class="built_in">sum</span>(arr)                 <span class="comment"># 求和</span></span><br><span class="line">np.mean(arr)                <span class="comment"># 平均值</span></span><br><span class="line">np.std(arr)                 <span class="comment"># 标准差</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============ 线性代数 ============</span></span><br><span class="line">np.linalg.inv(A)            <span class="comment"># 矩阵求逆</span></span><br><span class="line">np.linalg.det(A)            <span class="comment"># 行列式</span></span><br><span class="line">np.linalg.eig(A)            <span class="comment"># 特征分解</span></span><br><span class="line">np.linalg.solve(A, b)       <span class="comment"># 解线性方程组</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ============ 文件操作 ============</span></span><br><span class="line">np.save(<span class="string">&#x27;data.npy&#x27;</span>, arr)    <span class="comment"># 保存为.npy</span></span><br><span class="line">np.load(<span class="string">&#x27;data.npy&#x27;</span>)         <span class="comment"># 加载.npy文件</span></span><br><span class="line">np.savetxt(<span class="string">&#x27;data.txt&#x27;</span>, arr) <span class="comment"># 保存为文本</span></span><br><span class="line">np.loadtxt(<span class="string">&#x27;data.txt&#x27;</span>)      <span class="comment"># 加载文本文件</span></span><br></pre></td></tr></table></figure>
+
     
 
     
@@ -624,11 +625,11 @@
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">AI Generated</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">NumPy</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">NumPy</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">AI Generated</a>
         		</li>
       		
 		</ul>
@@ -902,7 +903,7 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">Pandas</a>
+                <a href="javascript:void(0)" class="js-tag color1">NumPy</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -910,11 +911,7 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">NumPy</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">PySpark</a>
+                <a href="javascript:void(0)" class="js-tag color2">Pandas</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -922,11 +919,11 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">前端</a>
+                <a href="javascript:void(0)" class="js-tag color3">PySpark</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">CSS</a>
+                <a href="javascript:void(0)" class="js-tag color3">前端</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -938,11 +935,7 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">随笔</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">Vue</a>
+                <a href="javascript:void(0)" class="js-tag color4">CSS</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -970,15 +963,23 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">概率论</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">算法</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">git</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">Vue</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">随笔</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">概率论</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -990,11 +991,19 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">优化算法</a>
+                <a href="javascript:void(0)" class="js-tag color3">Coding Agent</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">多 Agent 协作</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">进化算法</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">优化算法</a>
               </li>
             
             <div class="clearfix"></div>

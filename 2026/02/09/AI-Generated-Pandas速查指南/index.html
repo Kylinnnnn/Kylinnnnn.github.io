@@ -18,11 +18,11 @@
 <meta property="og:description" content="pandas速查：全面覆盖核心功能与高级技巧1. 环境配置与基础1.1 安装与依赖1234567891011121314151617# 基础安装pip install pandas numpy matplotlib scipy# 完整数据科学环境pip install pandas numpy matplotlib seaborn scikit-learn jupyter# 导入标准约定impor">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-02-09T08:13:35.000Z">
-<meta property="article:modified_time" content="2026-02-09T08:13:35.915Z">
+<meta property="article:modified_time" content="2026-12-17T16:15:18.368Z">
 <meta property="article:author" content="Kylin">
 <meta property="article:tag" content="Python">
-<meta property="article:tag" content="Pandas">
 <meta property="article:tag" content="AI Generated">
+<meta property="article:tag" content="Pandas">
 <meta name="twitter:card" content="summary">
   
   
@@ -247,7 +247,7 @@
   <div class="article-entry" itemprop="articleBody">
     
     <h1 id="pandas速查：全面覆盖核心功能与高级技巧"><a href="#pandas速查：全面覆盖核心功能与高级技巧" class="headerlink" title="pandas速查：全面覆盖核心功能与高级技巧"></a>pandas速查：全面覆盖核心功能与高级技巧</h1><h2 id="1-环境配置与基础"><a href="#1-环境配置与基础" class="headerlink" title="1. 环境配置与基础"></a>1. 环境配置与基础</h2><h3 id="1-1-安装与依赖"><a href="#1-1-安装与依赖" class="headerlink" title="1.1 安装与依赖"></a>1.1 安装与依赖</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 基础安装</span></span><br><span class="line">pip install pandas numpy matplotlib scipy</span><br><span class="line"></span><br><span class="line"><span class="comment"># 完整数据科学环境</span></span><br><span class="line">pip install pandas numpy matplotlib seaborn scikit-learn jupyter</span><br><span class="line"></span><br><span class="line"><span class="comment"># 导入标准约定</span></span><br><span class="line"><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"><span class="keyword">import</span> warnings</span><br><span class="line">warnings.filterwarnings(<span class="string">&#x27;ignore&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置显示选项</span></span><br><span class="line">pd.set_option(<span class="string">&#x27;display.max_columns&#x27;</span>, <span class="literal">None</span>)  <span class="comment"># 显示所有列</span></span><br><span class="line">pd.set_option(<span class="string">&#x27;display.max_rows&#x27;</span>, <span class="number">100</span>)       <span class="comment"># 最多显示100行</span></span><br><span class="line">pd.set_option(<span class="string">&#x27;display.float_format&#x27;</span>, <span class="string">&#x27;&#123;:.2f&#125;&#x27;</span>.<span class="built_in">format</span>)  <span class="comment"># 格式化浮点数</span></span><br></pre></td></tr></table></figure>
-<!---more--->
+<span id="more"></span>
 <h3 id="1-2-核心数据结构详解"><a href="#1-2-核心数据结构详解" class="headerlink" title="1.2 核心数据结构详解"></a>1.2 核心数据结构详解</h3><h4 id="1-2-1-Series：带标签的一维数组"><a href="#1-2-1-Series：带标签的一维数组" class="headerlink" title="1.2.1 Series：带标签的一维数组"></a>1.2.1 Series：带标签的一维数组</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 创建Series</span></span><br><span class="line">s1 = pd.Series([<span class="number">1</span>, <span class="number">3</span>, <span class="number">5</span>, np.nan, <span class="number">6</span>, <span class="number">8</span>])  <span class="comment"># 从列表创建</span></span><br><span class="line">s2 = pd.Series(&#123;<span class="string">&#x27;a&#x27;</span>: <span class="number">1</span>, <span class="string">&#x27;b&#x27;</span>: <span class="number">2</span>, <span class="string">&#x27;c&#x27;</span>: <span class="number">3</span>&#125;)  <span class="comment"># 从字典创建</span></span><br><span class="line">s3 = pd.Series(<span class="number">5</span>, index=[<span class="string">&#x27;a&#x27;</span>, <span class="string">&#x27;b&#x27;</span>, <span class="string">&#x27;c&#x27;</span>])  <span class="comment"># 标量值创建</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Series属性和方法</span></span><br><span class="line">s1.values      <span class="comment"># 底层numpy数组</span></span><br><span class="line">s1.index       <span class="comment"># 索引对象</span></span><br><span class="line">s1.dtype       <span class="comment"># 数据类型</span></span><br><span class="line">s1.shape       <span class="comment"># 形状</span></span><br><span class="line">s1.size        <span class="comment"># 元素数量</span></span><br><span class="line">s1.name        <span class="comment"># Series名称</span></span><br><span class="line">s1.index.name  <span class="comment"># 索引名称</span></span><br></pre></td></tr></table></figure>
 <h4 id="1-2-2-DataFrame：二维表格型数据结构"><a href="#1-2-2-DataFrame：二维表格型数据结构" class="headerlink" title="1.2.2 DataFrame：二维表格型数据结构"></a>1.2.2 DataFrame：二维表格型数据结构</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 多种创建方式</span></span><br><span class="line">df1 = pd.DataFrame(&#123;<span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>], <span class="string">&#x27;B&#x27;</span>: [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>]&#125;)  <span class="comment"># 字典创建</span></span><br><span class="line">df2 = pd.DataFrame(np.random.randn(<span class="number">3</span>, <span class="number">2</span>), columns=[<span class="string">&#x27;A&#x27;</span>, <span class="string">&#x27;B&#x27;</span>])  <span class="comment"># numpy数组</span></span><br><span class="line">df3 = pd.DataFrame([&#123;<span class="string">&#x27;A&#x27;</span>: <span class="number">1</span>, <span class="string">&#x27;B&#x27;</span>: <span class="number">2</span>&#125;, &#123;<span class="string">&#x27;A&#x27;</span>: <span class="number">3</span>, <span class="string">&#x27;B&#x27;</span>: <span class="number">4</span>&#125;])  <span class="comment"># 字典列表</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 特殊DataFrame创建</span></span><br><span class="line">pd.DataFrame.from_dict(&#123;<span class="string">&#x27;A&#x27;</span>: [<span class="number">1</span>, <span class="number">2</span>], <span class="string">&#x27;B&#x27;</span>: [<span class="number">3</span>, <span class="number">4</span>]&#125;, orient=<span class="string">&#x27;index&#x27;</span>)</span><br><span class="line">pd.DataFrame.from_records([(<span class="number">1</span>, <span class="string">&#x27;a&#x27;</span>), (<span class="number">2</span>, <span class="string">&#x27;b&#x27;</span>)], columns=[<span class="string">&#x27;id&#x27;</span>, <span class="string">&#x27;name&#x27;</span>])</span><br></pre></td></tr></table></figure>
 <h4 id="1-2-3-Index：不可变的轴标签"><a href="#1-2-3-Index：不可变的轴标签" class="headerlink" title="1.2.3 Index：不可变的轴标签"></a>1.2.3 Index：不可变的轴标签</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 索引类型</span></span><br><span class="line">pd.Index([<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])           <span class="comment"># 基础索引</span></span><br><span class="line">pd.RangeIndex(start=<span class="number">0</span>, stop=<span class="number">5</span>, step=<span class="number">1</span>)  <span class="comment"># 范围索引</span></span><br><span class="line">pd.MultiIndex.from_tuples([(<span class="string">&#x27;a&#x27;</span>, <span class="number">1</span>), (<span class="string">&#x27;b&#x27;</span>, <span class="number">2</span>)])  <span class="comment"># 多级索引</span></span><br><span class="line">pd.DatetimeIndex([<span class="string">&#x27;2023-01-01&#x27;</span>, <span class="string">&#x27;2023-01-02&#x27;</span>])  <span class="comment"># 时间索引</span></span><br></pre></td></tr></table></figure>
@@ -322,11 +322,11 @@
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Pandas</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">AI Generated</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">AI Generated</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Pandas</a>
         		</li>
       		
 		</ul>
@@ -600,7 +600,7 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">Pandas</a>
+                <a href="javascript:void(0)" class="js-tag color1">NumPy</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -608,11 +608,7 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">NumPy</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">PySpark</a>
+                <a href="javascript:void(0)" class="js-tag color2">Pandas</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -620,11 +616,11 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">前端</a>
+                <a href="javascript:void(0)" class="js-tag color3">PySpark</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">CSS</a>
+                <a href="javascript:void(0)" class="js-tag color3">前端</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -636,11 +632,7 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">随笔</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">Vue</a>
+                <a href="javascript:void(0)" class="js-tag color4">CSS</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -668,15 +660,23 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">概率论</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">算法</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">git</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">Vue</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">随笔</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">概率论</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -688,11 +688,19 @@
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">优化算法</a>
+                <a href="javascript:void(0)" class="js-tag color3">Coding Agent</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">多 Agent 协作</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">进化算法</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">优化算法</a>
               </li>
             
             <div class="clearfix"></div>
